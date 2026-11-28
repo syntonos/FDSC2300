@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
-export function usePageMeta(title: string, description: string) {
+export function usePageMeta(description: string) {
   useEffect(() => {
-    document.title = `${title} — FDSC 2300`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-  }, [title, description]);
+  }, [description]);
 }

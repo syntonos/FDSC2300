@@ -27,6 +27,8 @@ for (const match of [...html.matchAll(/<script\b([^>]*?)src="([^"]+)"([^>]*)><\/
   html=html.replace(match[0],()=>`<script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script>`);
 }
 html=html.replace(`href="${basePath}favicon.svg"`,`href="${assets['/favicon.svg']}"`);
+// The offline preview uses the embedded local fallback rather than a network favicon.
+html = html.replace(/<link rel="icon" href="https:\/\/www\.google\.com\/s2\/favicons[^"]*" \/>/, '');
 const output=process.argv[2]||'preview.html';
 await writeFile(output,html);
 console.log(`Created ${output}: React, Markdown content, fonts, images, and offline routes.`);

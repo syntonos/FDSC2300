@@ -15,7 +15,7 @@ export function DishPage() {
   return dish ? <ResolvedDish key={dish.id} dish={dish} /> : <NotFoundPage />;
 }
 function ResolvedDish({ dish }: { dish: Dish }) {
-  usePageMeta(dish.title, dish.description);
+  usePageMeta(dish.description);
   const back = dish.status === 'past' ? '/past-dishes/' : '/menu/';
   const related = content.dishes.filter(other => other.id !== dish.id && other.status === dish.status).slice(0, 3);
   return <>

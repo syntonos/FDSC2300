@@ -17,7 +17,7 @@ export function HomePage() {
   const featured = sortedDishes(content.dishes, 'past').slice(0, 3);
   const next = sortedDishes(content.dishes, 'upcoming')[0];
   const words = home.dividerWords || ['Observe', 'Experiment', 'Taste', 'Repeat'];
-  usePageMeta(home.title, home.description);
+  usePageMeta(home.description);
   return <>
     <section className="hero hero-cover" aria-labelledby="hero-heading">
       <MenuButton cover open={open} onOpen={openMenu} />
