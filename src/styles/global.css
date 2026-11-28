@@ -261,7 +261,7 @@ html::-webkit-scrollbar-thumb:hover, .site-menu::-webkit-scrollbar-thumb:hover {
 .footer-brand { font-size: clamp(32px, 3.2vw, 44px); }
 .footer-brand small { font-size: clamp(12px, 1.3vw, 16px); }
 .footer-bottom { grid-template-columns: 1fr auto; align-items: center; padding-top: 0; }
-.footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px clamp(14px, 2vw, 26px); font-size: clamp(15px, 1.4vw, 20px); }
+.footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px clamp(14px, 2vw, 26px); font-size: clamp(18px, 1.6vw, 24px); }
 .resource-layout { display: block; padding-top: 40px; }
 .page-heading .breadcrumb { margin-bottom: 40px; }
 .page-heading .page-description, .dish-detail-heading > p:not(.eyebrow, .dish-skills) { font-family: var(--serif); font-size: clamp(26px, 3vw, 42px); line-height: 1.2; }
@@ -306,7 +306,7 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
 
 /* Quiet editorial cues between the cover and the class content. */
 .cover-divider { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px clamp(8px, 2.5vw, 36px); padding: 15px 5%; border-block: 1px solid var(--line); background: var(--paper); }
-.cover-divider span { font-size: clamp(14px, 1.6vw, 20px); font-weight: 500; line-height: 1.5; text-transform: uppercase; letter-spacing: 1.8px; color: var(--rust); }
+.cover-divider span { font-size: clamp(12px, 1.15vw, 16px); font-weight: 500; line-height: 1.5; text-transform: uppercase; letter-spacing: 1.8px; color: var(--rust); }
 .cover-divider i { font-family: var(--serif); font-size: 18px; font-style: normal; line-height: 1; color: #9c806b; }
 .hero-bottom .scroll-cue { gap: 14px; align-items: center; }
 .hero-bottom .scroll-cue > span.scroll-cue-label { width: auto; height: auto; border: 0; border-radius: 0; background: none; display: inline; font: 15px var(--serif); letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
@@ -371,18 +371,19 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
 .site-menu nav a { gap: 10px; padding-block: clamp(3px, .7dvh, 7px); }
 .site-menu nav a small { flex: 0 0 1.5em; font-family: var(--serif); font-size: 15px; opacity: .85; }
 .site-menu nav a span {
-  font-size: clamp(18px, min(18.8cqi, 11.2dvh), 128px);
+  font-size: clamp(18px, min(20cqi, 11.8dvh), 135px);
   line-height: 1.03;
   white-space: nowrap;
   transition: transform .2s ease;
 }
-.site-menu nav a:hover span, .site-menu nav a:focus-visible span { transform: translateX(5px); }
+.site-menu nav a:hover span, .site-menu nav a:focus-visible span,
+.footer-bottom nav a:hover, .footer-bottom nav a:focus-visible { transform: translateX(5px); }
 @media (max-height: 560px) {
   .site-menu { padding-block: 10px; gap: 8px; }
   .site-menu .cornell-logo { max-width: 120px; margin-bottom: 4px; }
   .site-menu .menu-university > p { line-height: 1.25; }
   .site-menu .menu-contacts { font-size: 14px; line-height: 1.25; }
-  .site-menu nav a span { font-size: clamp(16px, min(18.8cqi, 8.2dvh), 128px); }
+  .site-menu nav a span { font-size: clamp(16px, min(20cqi, 8.7dvh), 135px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -415,7 +416,14 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
 .year-filters button { color: var(--rust); }
 .menu-bottom .menu-university > p { font-size: .875rem; }
 .footer-brand small { font-size: clamp(14px, 1.3vw, 16px); }
-.footer-bottom nav a { display: inline-flex; align-items: baseline; gap: .35em; }
+.footer-bottom nav a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35em;
+  text-transform: capitalize;
+  transition: transform .2s ease;
+}
+.footer-bottom nav a:hover { text-decoration: none; }
 .footer-arrow { font-size: .85em; }
 
 @media (max-width: 760px) {
