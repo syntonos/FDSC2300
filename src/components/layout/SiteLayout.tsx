@@ -101,6 +101,6 @@ export function SiteLayout() {
       <div className="menu-bottom"><div className="menu-university"><a className="cornell-logo" href="https://www.cornell.edu/" target="_blank" rel="noopener noreferrer"><img src={assetUrl('/images/brand/cornell-university-white.svg')} alt={settings.institution} width={245} height={62} /></a><p>{settings.address.map(line => <span key={line}>{line}<br /></span>)}</p></div><p className="menu-contacts">contact<br />{settings.contacts.map(contact => <span key={contact.email}><a href={`mailto:${contact.email}`}>{contact.email}</a><br /></span>)}</p></div>
     </aside>
     <main ref={main} id="main" tabIndex={-1}><Outlet /></main>
-    <footer ref={footer} className="site-footer"><div className="footer-bottom"><Link className="footer-brand" to="/">{settings.course}<small>{settings.institution.toUpperCase()}</small></Link><nav aria-label="Footer navigation">{links.map(link => <NavLink key={link.title} href={link.href}>{link.title}</NavLink>)}</nav></div></footer>
+    <footer ref={footer} className="site-footer"><div className="footer-bottom"><Link className="footer-brand" to="/">{settings.course}<small>{settings.institution.toUpperCase()}</small></Link><nav aria-label="Footer navigation">{links.map(link => <NavLink key={link.title} href={link.href}>{link.title}<span className="footer-arrow" aria-hidden="true">↗</span></NavLink>)}</nav></div></footer>
   </MenuContext.Provider>;
 }

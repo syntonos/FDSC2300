@@ -1,7 +1,6 @@
 ---
 title: Note title
 description: A short description.
-category: Food science
 order: 10
 ---
 

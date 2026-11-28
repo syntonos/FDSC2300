@@ -1,6 +1,6 @@
 # FDSC 2300 — Culinary + Science
 
-React + TypeScript (TSX), Vite, and Markdown. The site keeps the culinary-magazine design, mobile diagonal cover, layered scroll parallax, year/category filters, and student-work carousels.
+React + TypeScript (TSX), Vite, and Markdown. The site keeps the culinary-magazine design, mobile diagonal cover, layered scroll parallax, year filters, and student-work carousels.
 
 ## Run
 
@@ -44,13 +44,13 @@ Open `/FDSC2300/` on the preview server. The default local build still uses `/`.
 content/
   pages/                  # Home, resources, archive/menu labels, link destinations
   dishes/2026/            # One Markdown file per dish, grouped by year
-  notes/                  # Class notes, grouped in the UI by category
+  notes/                  # Class notes, ordered by their frontmatter
   settings/site.md        # Course identity, address, contacts
 public/
   images/
     brand/                # Official Cornell identity asset
     pages/home/           # About collage photography
-    dishes/<category>/<dish>/cover.jpg
+    dishes/<folder>/<dish>/cover.jpg
     student-work/<year>/<dish>/
     notes/<topic>/
     library/              # Reusable reference photographs
@@ -58,7 +58,7 @@ public/
 src/
   components/layout/      # Sliding navigation and shared page layout
   components/dishes/      # Dish cards, archive, student-work carousel
-  components/ui/          # Markdown, images, category picker, small controls
+  components/ui/          # Markdown, images, and small controls
   pages/                  # React TSX page components
   hooks/                  # Metadata and scroll/parallax effects
   lib/                    # Typed Markdown loading, schemas, asset helpers
@@ -95,7 +95,6 @@ Copy `templates/dish.md` into `content/dishes/<year>/<dish-name>.md`, then updat
 title: Citrus tart
 date: '2026-04-16'
 status: past
-category: Pastry
 image: /images/dishes/pastry/citrus-tart/cover.jpg
 imageAlt: A citrus tart with a golden crust.
 description: Citrus curd in a crisp pastry shell.
@@ -106,7 +105,7 @@ ingredients: [Pastry shell, Citrus juice and zest, Eggs, Sugar, Butter]
 team: FDSC 2300 kitchen
 ```
 
-Use `past` or `upcoming` for `status`. The date determines sorting and year grouping; `category` drives the dropdown. Skills appear beneath dish titles, separated by dots. If omitted, the technique provides fallback labels.
+Use `past` or `upcoming` for `status`. The date determines sorting and year grouping. Skills appear beneath dish titles, separated by dots. If omitted, the technique provides fallback labels.
 
 The optional `ingredients` list appears below **Expected time** on the dish page. Each entry can include a quantity, such as `200 g flour`; edit these entries to match the assigned recipe.
 
@@ -114,7 +113,7 @@ The opening image is food-only. For an image with an unwanted decorative edge, o
 
 ### Student demo
 
-The **Student demo** carousel appears after each dish's notes and before **More dishes**. Add actual photographs and credits with an optional `gallery` array:
+The **Student demo** carousel appears after a past dish’s notes and before **More dishes**. Add actual photographs and credits with an optional `gallery` array:
 
 ```yaml
 gallery:
@@ -128,10 +127,10 @@ Each image retains its name/team credit and caption. With no student photos, the
 
 ## Add notes
 
-Copy `templates/note.md` into `content/notes/`. Set `title`, `description`, `category`, and optional numeric `order`, then write the note in Markdown. Notes appear automatically at `/notes/` and receive a detail page. Link them from Mise en place or another note with `/notes/<filename>/`. Store note photographs in `public/images/notes/<topic>/` and reference them normally in Markdown.
+Copy `templates/note.md` into `content/notes/`. Set `title`, `description`, and optional numeric `order`, then write the note in Markdown. Notes appear automatically at `/notes/` and receive a detail page. Link them from Mise en place or another note with `/notes/<filename>/`. Store note photographs in `public/images/notes/<topic>/` and reference them normally in Markdown.
 
 ## Assets and sample content
 
-Use local paths beginning `/images/`. Categories and folders can be added freely. `npm run check` validates metadata and reports missing image files before a build. Font and image provenance are recorded in `public/fonts/`, `public/IMAGE-CREDITS.md`, and `public/BRAND-CREDITS.md`.
+Use local paths beginning `/images/`. Organize the image folders as needed. `npm run check` validates metadata and reports missing image files before a build. Font and image provenance are recorded in `public/fonts/`, `public/IMAGE-CREDITS.md`, and `public/BRAND-CREDITS.md`.
 
 The included dishes, dates, reference photographs, and notes are demonstration material, not an official class record or schedule. No reference images are represented as student work. Replace examples with course content and images you have permission to publish.

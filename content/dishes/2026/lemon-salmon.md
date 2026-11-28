@@ -2,7 +2,6 @@
 title: Lemon salmon
 date: '2026-11-12'
 status: upcoming
-category: Proteins
 image: /images/dishes/proteins/lemon-salmon/cover.jpg
 imageInset: 5
 imageAlt: Salmon fillets in a golden sauce topped with lemon slices, green herbs, and black pepper.

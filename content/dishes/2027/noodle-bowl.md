@@ -2,7 +2,6 @@
 title: Noodle bowl
 date: '2027-02-18'
 status: upcoming
-category: Grains
 image: /images/dishes/grains/noodle-bowl/cover.jpg
 imageAlt: A noodle bowl with shrimp, halved eggs, snow peas, sesame seeds, and pale green chopsticks.
 description: Noodles in broth with shrimp, egg, and vegetables.

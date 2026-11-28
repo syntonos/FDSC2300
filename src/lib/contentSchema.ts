@@ -21,14 +21,14 @@ export const studentPhotoSchema = z.object({
 });
 export const dishSchema = z.object({
   title: z.string().min(1), date, status: z.enum(['past', 'upcoming']),
-  category: z.string().min(1), image, imageAlt: z.string().min(1),
+  image, imageAlt: z.string().min(1),
   imageInset: z.number().min(0).max(20).default(0), description: z.string(),
   technique: z.string(), skills: z.array(z.string().min(1)).default([]),
   gallery: z.array(studentPhotoSchema).default([]), duration: z.string(), team: z.string(),
   ingredients: z.array(z.string().min(1)).default([]),
 });
 export const noteSchema = z.object({
-  title: z.string().min(1), description: z.string(), category: z.string().min(1),
+  title: z.string().min(1), description: z.string(),
   order: z.number().default(0), updated: date.optional(),
 });
 export const settingsSchema = z.object({

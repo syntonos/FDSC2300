@@ -2,7 +2,6 @@
 title: Eggs on toast
 date: '2024-10-17'
 status: past
-category: Pastry
 image: /images/dishes/pastry/eggs-on-toast/cover.jpg
 imageAlt: An egg with a golden yolk on crisp toast, finished with chopped herbs and cracked pepper.
 description: A tender egg on crisp toast with fresh herbs.

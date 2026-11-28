@@ -1,7 +1,6 @@
 ---
 title: Kitchen essentials
 description: Preparation, safe handling, and cleanup.
-category: Practice
 order: 1
 ---
 

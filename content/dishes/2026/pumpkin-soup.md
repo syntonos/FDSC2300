@@ -2,7 +2,6 @@
 title: Pumpkin soup
 date: '2026-03-12'
 status: past
-category: Vegetables
 image: /images/dishes/vegetables/pumpkin-soup/cover.jpg
 imageAlt: A bowl of golden pumpkin soup topped with pumpkin seeds, crumbled white cheese, and spice.
 description: Blended pumpkin soup with seeds, cheese, and spice.

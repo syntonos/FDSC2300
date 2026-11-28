@@ -22,13 +22,13 @@ test('student photos require a credit', () => {
   assert.equal(dishSchema.safeParse({ ...data, gallery: [{ image: data.image }] }).success, false);
   assert.equal(dishSchema.safeParse({ ...data, gallery: [{ image: data.image, student: 'Example team', caption: 'A finished plate' }] }).success, true);
 });
-test('archives separate statuses, order dates, and combine year/category filters', () => {
+test('archives separate statuses, order dates, and filter by year', () => {
   const past = sortedDishes(site.dishes, 'past');
   assert.equal(past.length, 6);
   assert.equal(sortedDishes(site.dishes, 'upcoming').length, 2);
   assert.equal(past[0].id, '2026/citrus-tart');
   assert.equal(filterDishes(past, '2025').length, 2);
-  assert.equal(filterDishes(past, '2025', 'Vegetables').length, 0);
+  assert.equal(filterDishes(past, '2020').length, 0);
 });
 test('new Markdown dishes are discovered and receive routes automatically', () => {
   const added = createContent({ ...files, 'content/dishes/2028/new-dish.md': source.replace('2026-04-16', '2028-04-16') });

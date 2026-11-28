@@ -2,7 +2,6 @@
 title: Dish name
 date: '2026-01-01'
 status: upcoming
-category: Vegetables
 image: /images/dishes/vegetables/dish-name/cover.jpg
 imageAlt: Describe the finished food.
 description: A short description of the dish.

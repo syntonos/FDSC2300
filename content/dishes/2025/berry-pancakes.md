@@ -2,7 +2,6 @@
 title: Berry pancakes
 date: '2025-11-06'
 status: past
-category: Pastry
 image: /images/dishes/pastry/berry-pancakes/cover.jpg
 imageAlt: A stack of golden pancakes topped with raspberries, blueberries, mint, and a drizzle of honey.
 description: Golden pancakes with berries, mint, and honey.

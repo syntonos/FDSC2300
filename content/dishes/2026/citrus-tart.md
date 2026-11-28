@@ -2,7 +2,6 @@
 title: Citrus tart
 date: '2026-04-16'
 status: past
-category: Pastry
 image: /images/dishes/pastry/citrus-tart/cover.jpg
 imageAlt: A citrus tart with a golden crust and fresh citrus garnish.
 description: Citrus curd in a crisp, golden pastry shell.

@@ -2,7 +2,7 @@
 
 - `brand/`: Cornell's existing identity artwork.
 - `pages/home/`: About-section photography.
-- `dishes/<category>/<dish>/cover.jpg`: Food-only dish covers.
+- `dishes/<folder>/<dish>/cover.jpg`: Food-only dish covers.
 - `student-work/<year>/<dish>/`: Credited student photographs.
 - `notes/<topic>/`: Images used in Markdown class notes.
 - `library/`: Reusable reference photography.

@@ -1,7 +1,6 @@
 ---
 title: Observation notes
 description: Record enough detail to repeat an experiment.
-category: Practice
 order: 3
 ---
 

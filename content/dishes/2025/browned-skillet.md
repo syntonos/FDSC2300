@@ -2,7 +2,6 @@
 title: Browned skillet
 date: '2025-10-09'
 status: past
-category: Proteins
 image: /images/dishes/proteins/browned-skillet/cover.jpg
 imageAlt: A pan of deeply browned mince with mushrooms and softened onions on a stovetop.
 description: Browned mince, mushrooms, and onions in a savory reduction.

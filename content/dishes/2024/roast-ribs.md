@@ -2,7 +2,6 @@
 title: Roast ribs
 date: '2024-11-14'
 status: past
-category: Proteins
 image: /images/dishes/proteins/roast-ribs/cover.jpg
 imageAlt: A browned rack of ribs on a dark board with fresh thyme beside it.
 description: Roasted ribs with a browned crust and fresh thyme.

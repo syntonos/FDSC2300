@@ -1,7 +1,6 @@
 ---
 title: Heat transfer
 description: How energy reaches the food we cook.
-category: Food science
 order: 2
 ---
 
