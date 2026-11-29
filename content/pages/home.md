@@ -21,4 +21,6 @@ scrollLabel: See more
 dividerWords: [Observe, Experiment, Taste, Repeat]
 ---
 
-FDSC 2300 explores how ingredients and techniques shape food. Through hands-on cooking, we study flavor, texture, and the science behind each dish.
+FDSC 2300 explores the science of food and cooking through lectures, culinary demonstrations, sensory evaluation, and hands-on activities. We use recipes as models to see how ingredients interact and how techniques like heating and mixing change the flavor and texture of food. We also look at how multiple senses work together to shape what we taste.
+
+Through trial, error, and reflection, students learn to explain how ingredients function, apply food safety principles, and use observations and data to investigate what happens during cooking. The course connects those kitchen experiments to broader questions about food safety, sustainability, health, and enjoyment.
