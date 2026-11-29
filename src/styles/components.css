@@ -57,6 +57,10 @@ main:focus { outline: none; }
   max-width: var(--reading-page-width);
   padding-inline: clamp(20px, 4vw, 48px);
 }
+.mise-en-place-page {
+  --reading-page-width: 50rem;
+  --reading-column-width: 39rem;
+}
 .resource-content, .notes-index { max-width: var(--reading-column-width, 37rem); font-size: 16px; }
 
 .resource-page .page-description { max-width: 32ch; }
