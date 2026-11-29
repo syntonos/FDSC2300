@@ -29,7 +29,7 @@ body .dish-gallery .gallery-placeholder {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(120deg, transparent 18%, #fff1e40b 36%, #fff6ed24 48%, #fff6ed08 60%, transparent 74%);
+  background: linear-gradient(120deg, transparent 18%, #fff1e406 36%, #fff6ed13 48%, #fff6ed05 60%, transparent 74%);
 }
 .hero-cover .hero-content:not(.hero-content-inverse) { z-index: 2; }
 .hero-cover .hero-topline,
