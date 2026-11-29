@@ -31,13 +31,13 @@ export function HomePage() {
     <div className="cover-divider">{words.map((word, index) => <Fragment key={word}><span>{word}</span>{index < words.length - 1 && <i aria-hidden="true">·</i>}</Fragment>)}</div>
     <section id="about" className="about-section section-pad">
       <div className="about-art" data-about-collage>
-        <div className="green-block green-back" data-parallax-layer="80" />
-        <div className="green-block green-front" data-parallax-layer="-60" />
-        <div className="about-photo" data-parallax-layer="30"><img src={assetUrl(home.aboutImage!)} alt={home.aboutImageAlt || 'Seasonal ingredients'} loading="lazy" width={900} height={1100} /></div>
+        <div className="green-block green-back" data-parallax-layer="126" />
+        <div className="green-block green-front" data-parallax-layer="-98" />
+        <div className="about-photo" data-parallax-layer="49"><img src={assetUrl(home.aboutImage!)} alt={home.aboutImageAlt || 'Seasonal ingredients'} loading="lazy" width={900} height={1100} /></div>
       </div>
       <div className="about-copy"><h2>{home.introTitle || 'About the class.'}</h2><Markdown>{home.body}</Markdown><Link className="text-link" to={home.resourcesHref}>{home.resourcesLabel} <span>↗</span></Link></div>
     </section>
     <section className="featured-section section-pad"><div className="section-heading"><h2>{home.featuredTitle || 'Past dishes.'}</h2><Link to={home.featuredLinkHref} className="text-link">{home.featuredLinkLabel} <span>↗</span></Link></div><div className="dish-grid featured-grid" data-dish-parallax>{featured.map(dish => <DishCard key={dish.id} dish={dish} />)}</div></section>
-    {next && <section className="next-section"><div className="next-photo"><FoodImage image={next.image} alt={next.imageAlt} inset={next.imageInset} /></div><div className="next-copy"><h2>{home.nextTitle || 'Next up.'}</h2><span className="next-date">{formatDate(next.date)}</span><h3>{next.title}</h3><SkillLine skills={next.skills} technique={next.technique} /><Link className="text-link" to={home.menuLinkHref}>{home.menuLinkLabel} <span>↗</span></Link></div></section>}
+    {next && <div className="next-preview" data-menu-preview><section className="next-section"><div className="next-photo"><FoodImage image={next.image} alt={next.imageAlt} inset={next.imageInset} /></div><div className="next-copy"><h2>{home.nextTitle || 'Next up.'}</h2><span className="next-date">{formatDate(next.date)}</span><h3>{next.title}</h3><SkillLine skills={next.skills} technique={next.technique} /><Link className="text-link" to={home.menuLinkHref}>{home.menuLinkLabel} <span>↗</span></Link></div></section></div>}
   </>;
 }

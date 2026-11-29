@@ -182,7 +182,12 @@ html::-webkit-scrollbar-thumb:hover, .site-menu::-webkit-scrollbar-thumb:hover {
 }
 
 /* Each physical layer moves at its own scroll rate, including the photo frame. */
-.about-art [data-parallax-layer] { will-change: transform; backface-visibility: hidden; }
+.about-art [data-parallax-layer] {
+  box-shadow: 0 5px 10px #261a1226, 0 18px 30px #261a1233;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.about-art .about-photo { box-shadow: 0 6px 14px #261a1233, 0 24px 38px #261a1240; }
 @media (prefers-reduced-motion: reduce) {
   .about-art [data-parallax-layer] { transform: none !important; will-change: auto; }
 }
@@ -293,7 +298,12 @@ html::-webkit-scrollbar-thumb:hover, .site-menu::-webkit-scrollbar-thumb:hover {
 .footer-tagline { padding: 40px 6%; border-top: 1px solid var(--line); background: var(--paper); text-align: center; }
 .footer-tagline p { font-family: var(--serif); font-size: 34px; font-style: italic; line-height: 1.2; color: var(--rust); }
 a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.25; color: var(--rust); }
-.featured-grid .dish-card { transform: translate3d(0, var(--dish-drift, 0px), 0); }
+.featured-grid .dish-card, .next-preview .next-section {
+  transform: translate3d(0, var(--preview-drift, 0px), 0);
+}
+.featured-grid .dish-image-link, .next-preview .next-section {
+  box-shadow: 0 3px 8px #261a1212, 0 11px 24px #261a121c;
+}
 @media (max-width: 760px) {
   a.breadcrumb { font-size: 24px; }
   .footer-tagline { padding: 30px 6%; }
@@ -301,7 +311,7 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
   .dish-card p.dish-skills { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .featured-grid .dish-card, .about-photo { transform: none; }
+  .featured-grid .dish-card, .next-preview .next-section, .about-photo { transform: none; }
 }
 
 /* Quiet editorial cues between the cover and the class content. */
@@ -348,9 +358,9 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
 }
 .cover-header.is-visible { transition-delay: 0s; }
 
-.next-section { margin-bottom: 48px; }
+.next-preview { margin-bottom: 48px; }
 @media (max-width: 760px) {
-  .next-section { margin-bottom: 32px; }
+  .next-preview { margin-bottom: 32px; }
 }
 
 .hero-cover, .site-header, .site-menu {
