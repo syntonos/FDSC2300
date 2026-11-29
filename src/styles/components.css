@@ -55,11 +55,21 @@ main:focus { outline: none; }
   --reading-page-width: 48rem;
   --reading-column-width: 37rem;
   max-width: var(--reading-page-width);
-  padding-inline: clamp(20px, 4vw, 48px);
+  --reading-gutter: clamp(20px, 4vw, 48px);
+  padding-inline: var(--reading-gutter);
 }
 .mise-en-place-page, .notes-page, .note-page {
   --reading-page-width: 50rem;
   --reading-column-width: 39rem;
+}
+@media (min-width: 761px) {
+  .mise-en-place-page, .notes-page, .note-page {
+    /* Resolve ch using the same Martel style and size as the prose. */
+    font-family: var(--body-font);
+    font-size: var(--body-copy-size);
+    --reading-page-width: calc(70ch + 2 * var(--reading-gutter));
+    --reading-column-width: 100%;
+  }
 }
 .resource-content, .notes-index { max-width: var(--reading-column-width, 37rem); font-size: 16px; }
 
