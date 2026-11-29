@@ -39,6 +39,7 @@ export const noteSchema = z.object({
 });
 export const settingsSchema = z.object({
   institution: z.string(), course: z.string(), subtitle: z.string(),
+  archiveStartDate: date.default('2026-01-01'),
   tabTitle: z.string().min(1).optional(),
   favicon: image.or(httpsUrl).default('https://www.google.com/s2/favicons?domain=cals.cornell.edu&sz=64'),
   calsLogo: image.or(httpsUrl).default('https://cals.cornell.edu/sites/default/files/2019-08/horizontal-wordmark_color-web.png'),
@@ -57,9 +58,8 @@ export const settingsSchema = z.object({
     contact: z.string().default('contact'),
     home: z.string().default('Home'),
     viewAll: z.string().default('View all'),
-    allYears: z.string().default('All years'),
+    allSemesters: z.string().default('All semesters'),
     noDishes: z.string().default('No dishes found.'),
-    resetFilters: z.string().default('Reset filters'),
     technique: z.string().default('Technique'),
     expectedTime: z.string().default('Expected time'),
     ingredients: z.string().default('Ingredients'),
@@ -132,4 +132,4 @@ export function createContent(files: Record<string, string>): SiteContent {
 }
 
 
-export { sortedDishes, filterDishes, formatDate, routesFor } from './content';
+export { sortedDishes, semesterForDate, groupDishesBySemester, formatDate, routesFor } from './content';

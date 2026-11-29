@@ -3,6 +3,7 @@ institution: Cornell University
 course: FDSC 2300
 subtitle: Culinary science
 tabTitle: FDSC 2300
+archiveStartDate: '2026-01-01'
 favicon: https://www.google.com/s2/favicons?domain=cals.cornell.edu&sz=64
 calsLogo: https://cals.cornell.edu/sites/default/files/2019-08/horizontal-wordmark_color-web.png
 calsLogoAlt: Cornell CALS
@@ -20,9 +21,8 @@ labels:
   contact: contact
   home: Home
   viewAll: View all
-  allYears: All years
+  allSemesters: All semesters
   noDishes: No dishes found.
-  resetFilters: Reset filters
   technique: Technique
   expectedTime: Expected time
   ingredients: Ingredients

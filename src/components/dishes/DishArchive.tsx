@@ -1,19 +1,26 @@
 import { useState } from 'react';
-import { filterDishes, type Dish } from '../../lib/content';
+import { groupDishesBySemester, type Dish } from '../../lib/content';
 import { content } from '../../lib/siteContent';
 import { DishCard } from './DishCard';
 
-export function DishArchive({ dishes, upcoming = false }: { dishes: Dish[]; upcoming?: boolean }) {
-  const { labels } = content.settings;
-  const [year, setYear] = useState('all');
-  const years = [...new Set(dishes.map(dish => dish.date.slice(0, 4)))].sort((a, b) => upcoming ? a.localeCompare(b) : b.localeCompare(a));
-  const visible = filterDishes(dishes, year);
+export function DishArchive({ dishes }: { dishes: Dish[] }) {
+  const { labels, archiveStartDate } = content.settings;
+  const [semester, setSemester] = useState('all');
+  const groups = [...groupDishesBySemester(dishes, archiveStartDate)];
+  const choices = [{ id: 'all', label: labels.allSemesters }, ...groups.map(([id]) => ({ id, label: id }))];
+  const visible = semester === 'all' ? groups : groups.filter(([id]) => id === semester);
+
   return <div className="archive" data-archive>
-    <div className="archive-filters"><div className="year-filters" role="group" aria-label="Filter dishes by year"><button className={year === 'all' ? 'active' : ''} aria-pressed={year === 'all'} onClick={() => setYear('all')}>{labels.allYears}</button>{years.map(value => <button key={value} className={year === value ? 'active' : ''} aria-pressed={year === value} onClick={() => setYear(value)}>{value}</button>)}</div></div>
-    {years.map(value => {
-      const entries = visible.filter(dish => dish.date.startsWith(value));
-      return entries.length ? <section className="year-section" key={value}><div className="year-heading"><h2>{value}</h2></div><div className="dish-grid">{entries.map(dish => <DishCard key={dish.id} dish={dish} />)}</div></section> : null;
-    })}
-    {!visible.length && <div className="archive-empty"><p>{labels.noDishes}</p><button className="text-link" onClick={() => setYear('all')}>{labels.resetFilters} ↗</button></div>}
+    <div className="archive-filters">
+      <div className="semester-filters" role="group" aria-label="Filter dishes by semester">
+        {choices.map(({ id, label }) => <button key={id} className={semester === id ? 'active' : ''}
+          aria-pressed={semester === id} onClick={() => setSemester(id)}>{label}</button>)}
+      </div>
+    </div>
+    {visible.map(([id, entries]) => <section className="semester-section" key={id}>
+      <div className="semester-heading"><h2>{id}</h2></div>
+      <div className="dish-grid">{entries.map(dish => <DishCard key={dish.id} dish={dish} />)}</div>
+    </section>)}
+    {!visible.length && <div className="archive-empty"><p>{labels.noDishes}</p></div>}
   </div>;
 }

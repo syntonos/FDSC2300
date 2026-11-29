@@ -1,6 +1,6 @@
 # FDSC 2300 — Culinary + Science
 
-React + TypeScript (TSX), Vite, and Markdown. The site keeps the culinary-magazine design, mobile diagonal cover, layered scroll parallax, year filters, and student-work carousels.
+React + TypeScript (TSX), Vite, and Markdown. The site keeps the culinary-magazine design, mobile diagonal cover, layered scroll parallax, semester filters, and student-work carousels.
 
 ## Run
 
@@ -110,7 +110,7 @@ ingredients: [Pastry shell, Citrus juice and zest, Eggs, Sugar, Butter]
 team: FDSC 2300 kitchen
 ```
 
-Use `past` or `upcoming` for `status`. The date determines sorting and year grouping. Skills appear beneath dish titles, separated by dots. If omitted, the technique provides fallback labels.
+Use `past` or `upcoming` for `status`. The date determines sorting and semester grouping (SP for January–June, FA for July–December). Menu and Past Dishes start at the `archiveStartDate` in `content/settings/site.md`, currently SP2026. Skills appear beneath dish titles, separated by dots. If omitted, the technique provides fallback labels.
 
 The optional `ingredients` list appears below **Expected time** on the dish page. Each entry can include a quantity, such as `200 g flour`; edit these entries to match the assigned recipe.
 
