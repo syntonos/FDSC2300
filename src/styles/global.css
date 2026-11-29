@@ -222,13 +222,13 @@ html::-webkit-scrollbar-thumb:hover, .site-menu::-webkit-scrollbar-thumb:hover {
 }
 .prose { color: #000; }
 .prose, .about-copy .prose { font-size: clamp(18px, 1.3vw, 20px); line-height: 1.55; }
-.next-copy { min-width: 0; }
-.next-copy h2 { max-width: 100%; line-height: 1.04; text-wrap: balance; }
-.next-copy h3 { max-width: 100%; line-height: 1.15; text-wrap: balance; }
+.next-copy { min-width: 0; padding-inline-end: 10vw; }
+.next-copy h2 { max-width: 100%; line-height: 1.04; }
+.next-copy h3 { max-width: 100%; line-height: 1.15; }
 .next-copy .next-date { align-self: stretch; width: auto; }
-.next-copy .dish-skills { align-self: stretch; max-width: none; text-wrap: pretty; }
-.next-copy .dish-skills span { display: inline-block; max-width: 100%; white-space: normal; }
+.next-copy p.dish-skills { align-self: stretch; width: 100%; max-width: none; text-wrap: wrap; }
 @media (max-width: 760px) {
+  .next-copy { padding-inline: 10vw; }
   .next-copy h2 { font-size: clamp(52px, 12vw, 86px); }
 }
 .menu-bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); place-items: center; gap: 18px; text-align: left; overflow-wrap: anywhere; }
@@ -272,7 +272,16 @@ html::-webkit-scrollbar-thumb:hover, .site-menu::-webkit-scrollbar-thumb:hover {
 .hero-bottom .scroll-cue { gap: 0; }
 .hero-bottom .scroll-cue > span { display: grid; }
 .hero-bottom .scroll-cue > span:first-child { writing-mode: horizontal-tb; font-size: 22px; letter-spacing: 0; }
-.about-copy .prose { max-width: 440px; }
+/* Keep home-page copy on the same outer measure. */
+.about-section, .featured-section { padding-inline: 10%; }
+.about-copy { min-width: 0; }
+.about-copy h2, .about-copy .prose { max-width: none; }
+@media (min-width: 761px) {
+  .about-section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+    column-gap: 6%;
+  }
+}
 .site-footer { padding: 38px 6% 38px 5%; border-top: 1px solid var(--line); background: var(--rust); color: var(--paper); font-family: var(--serif); text-transform: uppercase; }
 .footer-brand { font-size: clamp(32px, 3.2vw, 44px); }
 .footer-brand small { font-size: clamp(12px, 1.3vw, 16px); }
