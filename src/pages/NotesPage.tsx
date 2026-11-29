@@ -17,5 +17,5 @@ export function NotePage() {
 }
 function ResolvedNote({ note }: { note: Note }) {
   usePageMeta(note.description);
-  return <div className="inner-page resource-page"><header className="page-heading"><Link className="breadcrumb" to="/notes/">← {content.pages.notes.title}</Link><h1>{note.title}<span className="heading-period">.</span></h1><p className="page-description">{note.description}</p></header><div className="resource-layout"><div className="resource-content"><Markdown>{note.body}</Markdown></div></div></div>;
+  return <div className="inner-page resource-page note-page"><header className="page-heading"><Link className="breadcrumb" to="/notes/">← {content.pages.notes.title}</Link><h1>{note.title}<span className="heading-period">.</span></h1><p className="page-description">{note.description}</p></header><div className="resource-layout"><div className="resource-content"><Markdown>{note.body}</Markdown></div></div></div>;
 }

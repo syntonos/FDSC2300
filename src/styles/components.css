@@ -57,7 +57,7 @@ main:focus { outline: none; }
   max-width: var(--reading-page-width);
   padding-inline: clamp(20px, 4vw, 48px);
 }
-.mise-en-place-page {
+.mise-en-place-page, .notes-page, .note-page {
   --reading-page-width: 50rem;
   --reading-column-width: 39rem;
 }
