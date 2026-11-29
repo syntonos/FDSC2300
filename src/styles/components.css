@@ -22,9 +22,9 @@
   .gallery-bottom { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 88px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .gallery-copy { min-width: 0; }
   .gallery-student { margin: 5px 0 0; font-family: var(--serif); font-size: 25px; line-height: 1.1; overflow-wrap: anywhere; }
-  .gallery-description { margin: 7px 0 0; font-family: var(--serif); font-size: 14px; line-height: 1.6; color: #5f5347; overflow-wrap: anywhere; }
+  .gallery-description { margin: 7px 0 0; font-family: var(--serif); font-size: 16px; line-height: 1.6; color: #5f5347; overflow-wrap: anywhere; }
   .gallery-controls { display: flex; align-items: center; flex: none; gap: 8px; }
-  .gallery-count { margin-right: 12px; font-size: 10px; letter-spacing: 1px; white-space: nowrap; }
+  .gallery-count { margin-right: 12px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
   .gallery-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #792d1b70; border-radius: 50%; color: var(--rust); background: transparent; font-family: var(--serif); font-size: 24px; cursor: pointer; transition: color .2s, background .2s; }
   .gallery-controls button:hover { color: var(--paper); background: var(--rust); }
   .gallery-controls button:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
@@ -34,9 +34,9 @@
     .gallery-viewport { height: clamp(300px, 105vw, 420px); }
     .gallery-bottom { margin: 0 6%; padding: 18px 0; gap: 16px; }
     .gallery-controls { gap: 6px; }
-    .gallery-count { margin-right: 5px; font-size: 9px; }
+    .gallery-count { margin-right: 5px; font-size: 12px; }
     .gallery-student { font-size: 23px; }
-    .gallery-description { font-size: 11px; }
+    .gallery-description { font-size: 14px; }
     .gallery-placeholder::before { inset: 22px; }
     .gallery-placeholder p { font-size: 26px; }
   }
@@ -46,25 +46,24 @@ main:focus { outline: none; }
 .notes-index { padding-bottom: 35px; }
 .note-link { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 25px 0; border-top: 1px solid var(--line); }
 .note-link h2 { font-size: 32px; color: var(--rust); }
-.note-link p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #5f5347; }
+.note-link p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: #5f5347; }
 .note-link > span { font-size: 25px; color: var(--rust); }
 .note-link:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 /* Shared dimensions for Mise en Place, the notes index, and individual notes. */
 .resource-page, .notes-page {
-  --reading-page-width: 46rem;
-  --reading-column-width: 35rem;
+  --reading-page-width: 48rem;
+  --reading-column-width: 37rem;
   max-width: var(--reading-page-width);
   padding-inline: clamp(20px, 4vw, 48px);
 }
-.resource-content, .notes-index { max-width: var(--reading-column-width, 35rem); font-size: 16px; }
-.resource-content .prose, .notes-page .page-heading .prose { font-size: 16px; line-height: 1.85; }
+.resource-content, .notes-index { max-width: var(--reading-column-width, 37rem); font-size: 16px; }
+.resource-content .prose, .notes-page .page-heading .prose { font-size: 18px; line-height: 1.8; }
 .resource-page .page-description { max-width: 32ch; }
 .resource-page .page-heading h1, .notes-page .page-heading h1 { font-size: clamp(48px, 9vw, 100px); overflow-wrap: anywhere; }
-.note-link p { font-size: 14px; line-height: 1.75; }
 .dish-ingredients { list-style: none; margin: 0; padding: 0; }
 .dish-ingredients li + li { margin-top: 4px; }
 @media (max-width: 760px) {
   .resource-content, .notes-index { font-size: 15px; }
-  .resource-content .prose, .notes-page .page-heading .prose { font-size: 15px; }
+  .resource-content .prose, .notes-page .page-heading .prose { font-size: 17px; }
 }
