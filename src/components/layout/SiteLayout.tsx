@@ -99,6 +99,6 @@ export function SiteLayout() {
       <div className="menu-bottom"><div className="menu-university"><a className="cornell-logo" href={settings.universityUrl} target="_blank" rel="noopener noreferrer"><img src={assetUrl(settings.universityLogo)} alt={settings.institution} width={245} height={62} /></a><p>{settings.address.map(line => <span key={line}>{line}<br /></span>)}</p></div><p className="menu-contacts"><strong className="menu-contact-heading">{settings.labels.contact}</strong>{settings.contacts.map(contact => <span key={contact.email}><a href={`mailto:${contact.email}`}>{contact.email}</a><br /></span>)}</p></div>
     </aside>
     <main ref={main} id="main" tabIndex={-1}><Outlet /></main>
-    <footer ref={footer} className="site-footer"><div className="footer-bottom"><Link className="footer-brand" to="/">{settings.course}<small>{settings.institution.toUpperCase()}</small></Link><nav aria-label="Footer navigation">{links.map(link => <NavLink key={link.href + link.title} href={link.href}>{link.title}<span className="footer-arrow" aria-hidden="true">↗</span></NavLink>)}</nav></div></footer>
+    <footer ref={footer} className="site-footer"><div className="footer-bottom"><Link className="footer-brand" to="/">{settings.course}<small>{settings.subtitle}</small></Link><nav aria-label="Footer navigation">{links.map(link => <NavLink key={link.href + link.title} href={link.href}>{link.title}<span className="footer-arrow" aria-hidden="true">↗</span></NavLink>)}</nav></div></footer>
   </MenuContext.Provider>;
 }
