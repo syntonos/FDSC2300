@@ -183,11 +183,11 @@ html::-webkit-scrollbar-thumb:hover, .site-menu::-webkit-scrollbar-thumb:hover {
 
 /* Each physical layer moves at its own scroll rate, including the photo frame. */
 .about-art [data-parallax-layer] {
-  box-shadow: 0 5px 10px #261a1226, 0 18px 30px #261a1233;
+  box-shadow: 0 5px 11px #261a1238, 0 18px 30px #261a1245;
   will-change: transform;
   backface-visibility: hidden;
 }
-.about-art .about-photo { box-shadow: 0 6px 14px #261a1233, 0 24px 38px #261a1240; }
+.about-art .about-photo { box-shadow: 0 6px 14px #261a1242, 0 24px 38px #261a1254; }
 @media (prefers-reduced-motion: reduce) {
   .about-art [data-parallax-layer] { transform: none !important; will-change: auto; }
 }
@@ -302,7 +302,7 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
   transform: translate3d(0, var(--preview-drift, 0px), 0);
 }
 .featured-grid .dish-image-link, .next-preview .next-section {
-  box-shadow: 0 3px 8px #261a1212, 0 11px 24px #261a121c;
+  box-shadow: 0 4px 9px #261a1224, 0 13px 27px #261a122e;
 }
 @media (max-width: 760px) {
   a.breadcrumb { font-size: 24px; }

@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 
-function scrollProgress(anchor: HTMLElement) {
-  const { top, height } = anchor.getBoundingClientRect();
-  const progress = 1 - 2 * (top + height) / (innerHeight + height);
+function scrollProgress(anchor: HTMLElement, translation = 0) {
+  const top = anchor.getBoundingClientRect().top - translation;
+  // Use the viewport rather than the full height of a stacked grid or tall preview.
+  const progress = (innerHeight * .45 - top) / (innerHeight * .55);
   return Math.max(-1, Math.min(1, progress));
 }
 
@@ -17,7 +18,7 @@ export function useScrollEffects(route: string) {
     const cards = [...(featuredGrid?.querySelectorAll<HTMLElement>('.dish-card') ?? [])];
     const menuPreview = document.querySelector<HTMLElement>('[data-menu-preview]');
     const menuSection = menuPreview?.querySelector<HTMLElement>('.next-section');
-    const cardTravel = [-26, 19, -32];
+    const cardTravel = [-30, 23, -34];
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -37,28 +38,28 @@ export function useScrollEffects(route: string) {
       }
       const mobile = innerWidth <= 760;
       if (collage) {
-        const travel = scrollProgress(collage) * (mobile ? .7 : 1);
+        const travel = scrollProgress(collage) * (mobile ? .76 : 1);
         for (const layer of layers) {
           const offset = travel * Number(layer.dataset.parallaxLayer);
           layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
         }
       }
-      const previewScale = mobile ? .6 : 1;
-      if (featuredGrid) {
-        const progress = scrollProgress(featuredGrid) * previewScale;
-        cards.forEach((card, index) => {
-          const offset = progress * cardTravel[index % cardTravel.length];
-          card.style.setProperty('--preview-drift', `${offset.toFixed(2)}px`);
-        });
-      }
+      const previewScale = mobile ? .75 : 1;
+      cards.forEach((card, index) => {
+        // Measure each card independently and subtract its previous translation.
+        const translation = Number.parseFloat(card.style.getPropertyValue('--preview-drift')) || 0;
+        const offset = scrollProgress(card, translation) * previewScale * cardTravel[index % cardTravel.length];
+        card.style.setProperty('--preview-drift', `${offset.toFixed(2)}px`);
+      });
       if (menuPreview && menuSection) {
-        const offset = scrollProgress(menuPreview) * previewScale * -18;
+        const offset = scrollProgress(menuPreview) * previewScale * -22;
         menuSection.style.setProperty('--preview-drift', `${offset.toFixed(2)}px`);
       }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    window.visualViewport?.addEventListener('resize', schedule);
     motion.addEventListener('change', schedule);
     let active = true;
     document.fonts?.ready.then(() => { if (active) schedule(); });
@@ -68,6 +69,7 @@ export function useScrollEffects(route: string) {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      window.visualViewport?.removeEventListener('resize', schedule);
       motion.removeEventListener('change', schedule);
     };
   }, [route]);
