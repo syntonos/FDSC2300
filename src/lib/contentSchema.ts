@@ -43,6 +43,7 @@ export const settingsSchema = z.object({
   favicon: image.or(httpsUrl).default('https://www.google.com/s2/favicons?domain=cals.cornell.edu&sz=64'),
   calsLogo: image.or(httpsUrl).default('https://cals.cornell.edu/sites/default/files/2019-08/horizontal-wordmark_color-web.png'),
   calsLogoAlt: z.string().default('Cornell CALS'),
+  calsMobileWordmarkFraction: z.number().gt(0).max(1).default(.6),
   universityLogo: image.default('/images/brand/cornell-university-white.svg'),
   universityUrl: httpsUrl.default('https://www.cornell.edu/'),
   navigation: z.array(z.object({ page: z.string(), label: z.string().min(1) })).default([

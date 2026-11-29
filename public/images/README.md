@@ -12,6 +12,8 @@ Add images under `public/images/` and omit `public` in the Markdown URL. Use low
 | Reusable reference photos | `library/` | Use the same path wherever the photo appears |
 | Logos and favicon | `brand/` | Logo and favicon fields in `content/settings/site.md` |
 
+For the header lockup, set `calsMobileWordmarkFraction` to the portion occupied by the left-hand wordmark. Use `1` if the file contains only the wordmark.
+
 Existing dish photos keep their original URLs and can be reused directly. New dish images can follow the year-based folder convention above.
 
 For an inline image, save the file as `public/images/notes/heat-transfer/pan.jpg` and write:

@@ -195,8 +195,8 @@ html::-webkit-scrollbar-thumb:hover, .site-menu::-webkit-scrollbar-thumb:hover {
 /* The menu begins at the left edge, with a light control over the cover. */
 :root { --nav-gutter: clamp(24px, 4vw, 64px); }
 .site-header { justify-content: flex-start; gap: 10px; padding-inline: 8px var(--nav-gutter); }
-.header-cals { display: block; width: clamp(110px, 21vw, 225px); margin-left: auto; min-width: 0; flex-shrink: 1; color: inherit; }
-.header-cals img { width: 100%; height: auto; max-height: 42px; object-fit: contain; object-position: right center; filter: grayscale(1) brightness(.85) contrast(4) url("#cals-ink"); }
+.header-cals { display: block; width: clamp(120px, 23vw, 252px); margin-left: auto; min-width: 0; flex-shrink: 1; color: inherit; }
+.header-cals img { width: 100%; height: auto; max-height: 46px; object-fit: contain; object-position: right center; filter: grayscale(1) brightness(.85) contrast(4) url("#cals-ink"); }
 .site-header .wordmark { display: flex; align-items: baseline; gap: .2em; text-align: left; font-size: 24px; white-space: nowrap; }
 .site-header .wordmark small { margin: 0 0 0 8px; font-size: 17px; letter-spacing: .04em; }
 .menu-toggle { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px; min-height: 48px; padding: 0; }
@@ -456,6 +456,16 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
 .footer-bottom nav a:focus-visible .footer-arrow { transform: translateX(.25em); }
 
 @media (max-width: 760px) {
+  .header-cals {
+    width: clamp(108px, 30vw, 160px);
+    overflow: hidden;
+  }
+  .header-cals img {
+    width: calc(100% / var(--cals-mobile-fraction));
+    max-width: none;
+    max-height: none;
+    object-position: left center;
+  }
   .site-header .wordmark { flex-wrap: wrap; max-width: 42%; row-gap: 1px; }
   .site-header .wordmark small { flex-basis: 100%; margin-left: 0; line-height: 1; }
   .cover-divider { column-gap: 7px; }

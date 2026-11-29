@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { content } from '../../lib/siteContent';
 import { assetUrl } from '../../lib/assets';
@@ -90,7 +90,7 @@ export function SiteLayout() {
           <feComposite in2="lettering" operator="in" />
         </filter>
       </svg>
-      <Link className="header-cals" to="/"><img src={assetUrl(settings.calsLogo)} alt={settings.calsLogoAlt} /></Link>
+      <Link className="header-cals" to="/" style={{ "--cals-mobile-fraction": settings.calsMobileWordmarkFraction } as CSSProperties}><img src={assetUrl(settings.calsLogo)} alt={settings.calsLogoAlt} /></Link>
     </header>
     <div className="menu-backdrop" aria-hidden="true" onClick={closeMenu} />
     <aside ref={panel} id="site-menu" className="site-menu" aria-label="Main navigation">

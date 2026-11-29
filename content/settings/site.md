@@ -6,6 +6,8 @@ tabTitle: FDSC 2300
 favicon: https://www.google.com/s2/favicons?domain=cals.cornell.edu&sz=64
 calsLogo: https://cals.cornell.edu/sites/default/files/2019-08/horizontal-wordmark_color-web.png
 calsLogoAlt: Cornell CALS
+# Visible fraction of the logo from the left edge on mobile. Use 1 for a wordmark-only image.
+calsMobileWordmarkFraction: 0.6
 universityLogo: /images/brand/cornell-university-white.svg
 universityUrl: https://www.cornell.edu/
 navigation:
