@@ -39,3 +39,15 @@ test('notes are discovered independently and linked by their IDs', () => {
   assert.equal(site.notes.length, 3);
   assert.ok(routesFor(site).includes('/notes/kitchen-essentials/'));
 });
+
+test('new pages and navigation labels come from Markdown', () => {
+  const path = 'content/settings/site.md';
+  const updated = createContent({
+    ...files,
+    [path]: files[path].replace('navigation:\n', 'navigation:\n  - { page: lab-guidelines, label: Lab guidelines }\n'),
+    'content/pages/lab-guidelines.md': '---\ntitle: Lab guidelines\ndescription: A new course page.\n---\nRead this first.',
+  });
+  assert.equal(updated.settings.navigation[0].label, 'Lab guidelines');
+  assert.equal(updated.pages['lab-guidelines'].body, 'Read this first.');
+  assert.ok(routesFor(updated).includes('/lab-guidelines/'));
+});

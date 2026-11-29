@@ -1,5 +1,10 @@
-# Content
+# Course content
 
-All visible class content is Markdown. `pages/` contains page copy and external link settings, `dishes/<year>/` contains dish projects, `notes/` contains class notes, and `settings/site.md` contains shared course information. This README is documentation and is not rendered as a page.
+| Folder | Contents |
+| --- | --- |
+| `pages/` | Cover, About, resources, archives, and standalone pages |
+| `dishes/<year>/` | One file per dish, with a date and past or upcoming status |
+| `notes/` | One file per note, ordered by the optional `order` field |
+| `settings/site.md` | Shared labels, navigation, branding, and contacts |
 
-Copy starters from the root `templates/` directory. See the root README for fields, image organization, and student galleries. New dishes and notes appear automatically; filenames determine their URLs. Dates determine dish year grouping.
+Copy a starter from [templates](../templates). Filenames determine URLs, so keep a filename stable once it has been linked. See the [editing guide](../README.md#edit-or-add-content) for adding pages and navigation links, and the [image guide](../public/images/README.md) for adding photos. Run `npm run check` from the repository root before publishing.

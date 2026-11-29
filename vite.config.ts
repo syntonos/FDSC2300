@@ -17,6 +17,16 @@ function markdownContent(): Plugin {
       Object.keys(files).forEach(file => this.addWatchFile(path.resolve(file)));
       return `export default ${JSON.stringify(createContent(files))};`;
     },
+    async transformIndexHtml(html) {
+      const { settings } = createContent(await readContentFiles());
+      const escapeHtml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+      const base = process.env.SITE_BASE_PATH || '/';
+      const favicon = settings.favicon.startsWith('/') ? base + settings.favicon.slice(1) : settings.favicon;
+      return html.replace('<title>FDSC 2300</title>', () =>
+        `<link id="course-favicon" rel="icon" href="${escapeHtml(favicon)}" />
+    <title>${escapeHtml(settings.tabTitle ?? settings.course)}</title>`
+      );
+    },
     configureServer(server) {
       const directory = path.resolve('content');
       server.watcher.add(directory);

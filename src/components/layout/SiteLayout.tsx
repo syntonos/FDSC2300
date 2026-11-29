@@ -8,15 +8,13 @@ import { useScrollEffects } from '../../hooks/useScrollEffects';
 const MenuContext = createContext<{ open: boolean; openMenu: (button: HTMLButtonElement) => void }>({ open: false, openMenu: () => {} });
 export const useMenu = () => useContext(MenuContext);
 
-const links = [
-  { title: 'mise en place', href: '/mise-en-place/' },
-  { title: 'past dishes', href: '/past-dishes/' },
-  { title: 'menu', href: '/menu/' },
-  { title: 'submit', href: content.pages.submit.externalUrl || 'https://docs.google.com/forms/' },
-  { title: 'instagram', href: content.pages.instagram.externalUrl || 'https://www.instagram.com/' },
-];
+const { settings } = content;
+const links = settings.navigation.map(({ page, label }) => ({
+  title: label,
+  href: content.pages[page].externalUrl ?? (page === 'home' ? '/' : `/${page}/`),
+}));
 function NavLink({ href, children, onClick }: { href: string; children: ReactNode; onClick?: () => void }) {
-  return href.startsWith('https://') ? <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick}>{children}</a> : <Link to={href} onClick={onClick}>{children}</Link>;
+  return /^https?:\/\//.test(href) ? <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick}>{children}</a> : <Link to={href} onClick={onClick}>{children}</Link>;
 }
 
 export function SiteLayout() {
@@ -30,7 +28,7 @@ export function SiteLayout() {
   const panel = useRef<HTMLElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
-  const settings = content.settings;
+  const courseParts = settings.course.match(/^(.*?)(\d+)$/);
   const openMenu = useCallback((button: HTMLButtonElement) => { trigger.current = button; setOpen(true); }, []);
   const closeMenu = useCallback(() => setOpen(false), []);
 
@@ -84,7 +82,7 @@ export function SiteLayout() {
     <a href="#main" className="skip-link" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
     <header ref={header} className={`site-header${isHome ? ' cover-header' : ''}${headerVisible ? ' is-visible' : ''}`}>
       <MenuButton open={open} onOpen={openMenu} />
-      <Link className="wordmark" to="/" aria-label="FDSC 2300 home">FDSC <span>2300</span><small>CULINARY SCIENCE</small></Link>
+      <Link className="wordmark" to="/" aria-label={`${settings.course} – ${settings.subtitle}`}>{courseParts ? <>{courseParts[1]}<span>{courseParts[2]}</span></> : settings.course}<small>{settings.subtitle.toUpperCase()}</small></Link>
       <svg className="header-logo-filter" width="0" height="0" aria-hidden="true">
         <filter id="cals-ink" colorInterpolationFilters="sRGB">
           <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0" result="lettering" />
@@ -92,15 +90,15 @@ export function SiteLayout() {
           <feComposite in2="lettering" operator="in" />
         </filter>
       </svg>
-      <Link className="header-cals" to="/" aria-label="Cornell CALS home"><img src="https://cals.cornell.edu/sites/default/files/2019-08/horizontal-wordmark_color-web.png" alt="Cornell CALS" /></Link>
+      <Link className="header-cals" to="/"><img src={assetUrl(settings.calsLogo)} alt={settings.calsLogoAlt} /></Link>
     </header>
     <div className="menu-backdrop" aria-hidden="true" onClick={closeMenu} />
     <aside ref={panel} id="site-menu" className="site-menu" aria-label="Main navigation">
       <div className="menu-top"><button ref={closeButton} className="menu-close" aria-label="Close navigation" onClick={closeMenu}>✕</button><Link to="/" onClick={closeMenu}>{settings.course}</Link></div>
-      <nav>{links.map((link, index) => <NavLink key={link.title} href={link.href} onClick={closeMenu}><small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small><span>{link.title}</span></NavLink>)}</nav>
-      <div className="menu-bottom"><div className="menu-university"><a className="cornell-logo" href="https://www.cornell.edu/" target="_blank" rel="noopener noreferrer"><img src={assetUrl('/images/brand/cornell-university-white.svg')} alt={settings.institution} width={245} height={62} /></a><p>{settings.address.map(line => <span key={line}>{line}<br /></span>)}</p></div><p className="menu-contacts">contact<br />{settings.contacts.map(contact => <span key={contact.email}><a href={`mailto:${contact.email}`}>{contact.email}</a><br /></span>)}</p></div>
+      <nav>{links.map((link, index) => <NavLink key={link.href + link.title} href={link.href} onClick={closeMenu}><small aria-hidden="true">{String(index + 1).padStart(2, "0")}</small><span>{link.title}</span></NavLink>)}</nav>
+      <div className="menu-bottom"><div className="menu-university"><a className="cornell-logo" href={settings.universityUrl} target="_blank" rel="noopener noreferrer"><img src={assetUrl(settings.universityLogo)} alt={settings.institution} width={245} height={62} /></a><p>{settings.address.map(line => <span key={line}>{line}<br /></span>)}</p></div><p className="menu-contacts">{settings.labels.contact}<br />{settings.contacts.map(contact => <span key={contact.email}><a href={`mailto:${contact.email}`}>{contact.email}</a><br /></span>)}</p></div>
     </aside>
     <main ref={main} id="main" tabIndex={-1}><Outlet /></main>
-    <footer ref={footer} className="site-footer"><div className="footer-bottom"><Link className="footer-brand" to="/">{settings.course}<small>{settings.institution.toUpperCase()}</small></Link><nav aria-label="Footer navigation">{links.map(link => <NavLink key={link.title} href={link.href}>{link.title}<span className="footer-arrow" aria-hidden="true">↗</span></NavLink>)}</nav></div></footer>
+    <footer ref={footer} className="site-footer"><div className="footer-bottom"><Link className="footer-brand" to="/">{settings.course}<small>{settings.institution.toUpperCase()}</small></Link><nav aria-label="Footer navigation">{links.map(link => <NavLink key={link.href + link.title} href={link.href}>{link.title}<span className="footer-arrow" aria-hidden="true">↗</span></NavLink>)}</nav></div></footer>
   </MenuContext.Provider>;
 }

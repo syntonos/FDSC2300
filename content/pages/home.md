@@ -1,16 +1,19 @@
 ---
 title: Culinary + Science
 description: Culinary science at Cornell University.
-eyebrow: ''
 heroFirst: Culinary
 heroSecond: Science
 heroEyebrow: FDSC 2300
 featuredTitle: Past dishes.
-featuredEyebrow: ''
-closingTitle: ''
 introTitle: About the class.
-intro: ''
 heroImage: /images/dishes/pastry/citrus-tart/cover.jpg
+heroImageAlt: A handmade citrus tart with fresh fruit and herbs
+resourcesLabel: Class resources
+resourcesHref: /mise-en-place/
+featuredLinkLabel: View all
+featuredLinkHref: /past-dishes/
+menuLinkLabel: View menu
+menuLinkHref: /menu/
 aboutImage: /images/pages/home/herb-falafel.jpg
 aboutImageAlt: Green herb falafel on a rose-colored ceramic plate with mint, tahini, and warm pita.
 nextTitle: Next up.

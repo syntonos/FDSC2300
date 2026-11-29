@@ -1,7 +1,7 @@
 // A single React app with offline hash routing and embedded local assets.
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-const mime = { '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.webp':'image/webp', '.woff2':'font/woff2' };
+const mime = { '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml', '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2' };
 const assets = {};
 const basePath = (process.env.SITE_BASE_PATH || '/').replace(/\/?$/, '/');
 const distFile = url => path.join('dist', url.startsWith(basePath) ? url.slice(basePath.length) : url.replace(/^\//, ''));
@@ -27,8 +27,10 @@ for (const match of [...html.matchAll(/<script\b([^>]*?)src="([^"]+)"([^>]*)><\/
   html=html.replace(match[0],()=>`<script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script>`);
 }
 html=html.replace(`href="${basePath}favicon.svg"`,`href="${assets['/favicon.svg']}"`);
-// The offline preview uses the embedded local fallback rather than a network favicon.
-html = html.replace(/<link rel="icon" href="https:\/\/www\.google\.com\/s2\/favicons[^"]*" \/>/, '');
+html = html.replace(/<link id="course-favicon" rel="icon" href="([^"]*)" \/>/, (tag, href) => {
+  const embedded = href.startsWith(basePath) && assets['/' + href.slice(basePath.length)];
+  return embedded ? tag.replace(href, embedded) : '';
+});
 const output=process.argv[2]||'preview.html';
 await writeFile(output,html);
 console.log(`Created ${output}: React, Markdown content, fonts, images, and offline routes.`);

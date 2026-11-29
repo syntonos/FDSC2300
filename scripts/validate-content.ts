@@ -5,7 +5,10 @@ import { readContentFiles } from './content-files';
 
 const files = await readContentFiles();
 const site = createContent(files);
-const images = new Set<string>();
+const images = new Set([site.settings.universityLogo]);
+for (const asset of [site.settings.calsLogo, site.settings.favicon]) {
+  if (asset.startsWith('/images/')) images.add(asset);
+}
 for (const page of Object.values(site.pages)) {
   if (page.heroImage) images.add(page.heroImage);
   if (page.aboutImage) images.add(page.aboutImage);

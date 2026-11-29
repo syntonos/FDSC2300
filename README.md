@@ -50,7 +50,7 @@ public/
   images/
     brand/                # Official Cornell identity asset
     pages/home/           # About collage photography
-    dishes/<folder>/<dish>/cover.jpg
+    dishes/<year>/<dish>/cover.jpg
     student-work/<year>/<dish>/
     notes/<topic>/
     library/              # Reusable reference photographs
@@ -67,25 +67,30 @@ scripts/                  # Content validation, route generation, offline previe
 templates/                # Copyable Markdown starters
 ```
 
-## Common updates
+## Edit or add content
+
+The YAML between the opening and closing `---` lines controls titles, dates, images, and other fields. Write page content below the closing delimiter in Markdown. Keep filenames lowercase and use hyphens between words.
 
 | To change | Edit |
 | --- | --- |
-| Cover labels and divider words | `content/pages/home.md` |
-| Mise en Place resources | `content/pages/mise-en-place.md` |
-| Class notes | Copy the note template in `templates/` into `content/notes/` |
-| Menu and dish archive entries | Copy `templates/dish.md` into `content/dishes/<year>/` |
-| Course name, address, and contacts | `content/settings/site.md` |
-| Cover typography and footer colors | `src/styles/global.css` |
-| Mise en Place and Notes widths | The shared reading layout in `src/styles/components.css` |
+| Cover and About copy, photos, divider words, and home-page links | `content/pages/home.md` |
+| Mise en Place resources or archive introductions | `content/pages/mise-en-place.md`, `menu.md`, or `past-dishes.md` |
+| Sidebar and footer link labels and order | `navigation` in `content/settings/site.md` |
+| Tab title, favicon, header logos, and contacts | `content/settings/site.md` |
+| Shared labels such as Technique and Student demo | `labels` in `content/settings/site.md` |
+| Class notes | Copy `templates/note.md` into `content/notes/` |
+| Dish archive or Menu entries | Copy `templates/dish.md` into `content/dishes/<year>/` |
+| A new standalone page | Copy `templates/page.md` into `content/pages/` |
 
-Run `npm run check` after editing Markdown or moving images. It checks frontmatter, routes, and image references.
+For example, copy the page template to `content/pages/lab-guidelines.md`. The site generates `/lab-guidelines/`. To add it to both the sidebar and footer, insert this line in the `navigation` list in `content/settings/site.md`:
 
-## Edit pages and links
+```yaml
+  - { page: lab-guidelines, label: lab guidelines }
+```
 
-Edit `content/pages/home.md` for cover words, section headings, the About paragraph, and `scrollLabel`/`dividerWords`. Other page Markdown files control resources and archive/menu labels. Shared contacts and course identity live in `content/settings/site.md`.
+Use the filename without `.md` for `page`. To add an external destination, put its HTTPS URL in the page file’s `externalUrl` field and add the file to `navigation`. This creates a direct link. Submit and Instagram already use this pattern with placeholder URLs.
 
-Submit and Instagram are direct external links. Their `externalUrl` fields live in `content/pages/submit.md` and `instagram.md`; they currently point to the services' general homepages as placeholders. Replace them with the actual Google Form and class profile. No API keys or passwords are needed.
+Run `npm run check` after editing files, then open the site with `npm run dev`. To publish, commit the Markdown and any new image files together and push them to `main`.
 
 ## Add a dish
 
@@ -131,6 +136,6 @@ Copy `templates/note.md` into `content/notes/`. Set `title`, `description`, and 
 
 ## Assets and sample content
 
-Use local paths beginning `/images/`. Organize the image folders as needed. `npm run check` validates metadata and reports missing image files before a build. Font and image provenance are recorded in `public/fonts/`, `public/IMAGE-CREDITS.md`, and `public/BRAND-CREDITS.md`.
+See [Image organization](public/images/README.md) for folder names, Markdown examples, alt text, and credit instructions. `npm run check` validates local image references before a build. CSS controls layout, typography, and textures independently of the Markdown content.
 
 The included dishes, dates, reference photographs, and notes are demonstration material, not an official class record or schedule. No reference images are represented as student work. Replace examples with course content and images you have permission to publish.
