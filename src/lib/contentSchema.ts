@@ -60,8 +60,6 @@ export const settingsSchema = z.object({
     allYears: z.string().default('All years'),
     noDishes: z.string().default('No dishes found.'),
     resetFilters: z.string().default('Reset filters'),
-    dishSingular: z.string().default('dish'),
-    dishPlural: z.string().default('dishes'),
     technique: z.string().default('Technique'),
     expectedTime: z.string().default('Expected time'),
     ingredients: z.string().default('Ingredients'),

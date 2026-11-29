@@ -376,17 +376,28 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-cover .hero-title > span:first-child {
-    position: relative;
     animation: cover-title-rise .85s cubic-bezier(.22, 1, .36, 1);
   }
 }
 
 @keyframes cover-title-rise {
-  from { top: .26em; }
-  to { top: 0; }
+  from { transform: translateY(.26em); }
+  to { transform: translateY(0); }
 }
 @media (min-width: 761px) {
-  .hero-cover .hero-title b { color: transparent; }
+  /* Clip a solid-color copy at the cover split so animated letters paint reliably. */
+  .hero-cover .hero-title {
+    background: none;
+    color: var(--cover-ink);
+  }
+  .hero-cover .hero-title b { color: inherit; }
+  .hero-cover .hero-content-inverse {
+    display: flex;
+    z-index: 3;
+    clip-path: inset(0 50% 0 0);
+    pointer-events: none;
+  }
+  .hero-cover .hero-content-inverse .hero-title { color: var(--paper); }
 }
 .site-menu nav { container-type: inline-size; margin-block: auto; padding-block: 0; }
 .site-menu nav a { gap: 10px; padding-block: clamp(3px, .7dvh, 7px); }
@@ -426,7 +437,6 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
 /* Keep supporting text readable alongside the editorial headings. */
 .dish-card-meta,
 .year-section .dish-card-meta,
-.archive-count,
 .next-date,
 .page-heading > .eyebrow,
 .dish-detail-heading .eyebrow,
@@ -448,8 +458,8 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
   font-size: clamp(17px, 1.5vw, 22px);
 }
 
-.archive-count, .dish-story aside dt { color: #5f5347; }
-.year-filters button { color: var(--rust); }
+.dish-story aside dt { color: #5f5347; }
+.year-filters button { color: var(--rust); font-size: clamp(19px, 2vw, 25px); }
 .footer-brand small { font-size: clamp(14px, 1.3vw, 16px); }
 .footer-bottom nav a {
   display: inline-flex;

@@ -23,8 +23,6 @@ labels:
   allYears: All years
   noDishes: No dishes found.
   resetFilters: Reset filters
-  dishSingular: dish
-  dishPlural: dishes
   technique: Technique
   expectedTime: Expected time
   ingredients: Ingredients
