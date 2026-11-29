@@ -17,7 +17,7 @@ menuLinkHref: /menu/
 aboutImage: /images/pages/home/herb-falafel.jpg
 aboutImageAlt: Green herb falafel on a rose-colored ceramic plate with mint, tahini, and warm pita.
 nextTitle: Next up.
-scrollLabel: Scroll down
+scrollLabel: See more
 dividerWords: [Observe, Experiment, Taste, Repeat]
 ---
 
