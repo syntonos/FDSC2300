@@ -374,6 +374,18 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
   text-align: center;
 }
 .hero-cover .hero-title b { letter-spacing: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-cover .hero-title > span:first-child {
+    position: relative;
+    animation: cover-title-rise .85s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+@keyframes cover-title-rise {
+  from { top: .26em; }
+  to { top: 0; }
+}
 @media (min-width: 761px) {
   .hero-cover .hero-title b { color: transparent; }
 }
