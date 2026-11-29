@@ -22,7 +22,7 @@
   .gallery-bottom { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 88px; padding: 20px 0; border-bottom: 1px solid var(--line); }
   .gallery-copy { min-width: 0; }
   .gallery-student { margin: 5px 0 0; font-family: var(--serif); font-size: 25px; line-height: 1.1; overflow-wrap: anywhere; }
-  .gallery-description { margin: 7px 0 0; font-family: var(--serif); font-size: 17px; line-height: 1.5; color: #5f5347; overflow-wrap: anywhere; }
+  .gallery-description { margin: 7px 0 0; font-size: 18px; line-height: 1.4; color: #5f5347; overflow-wrap: anywhere; }
   .gallery-controls { display: flex; align-items: center; flex: none; gap: 8px; }
   .gallery-count { margin-right: 12px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
   .gallery-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #792d1b70; border-radius: 50%; color: var(--rust); background: transparent; font-family: var(--serif); font-size: 24px; cursor: pointer; transition: color .2s, background .2s; }
@@ -36,7 +36,7 @@
     .gallery-controls { gap: 6px; }
     .gallery-count { margin-right: 5px; font-size: 12px; }
     .gallery-student { font-size: 23px; }
-    .gallery-description { font-size: 15px; }
+    .gallery-description { font-size: 16px; }
     .gallery-placeholder::before { inset: 22px; }
     .gallery-placeholder p { font-size: 26px; }
   }
@@ -46,7 +46,7 @@ main:focus { outline: none; }
 .notes-index { padding-bottom: 35px; }
 .note-link { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 25px 0; border-top: 1px solid var(--line); }
 .note-link h2 { font-size: 32px; color: var(--rust); }
-.note-link p { margin-top: 8px; font-size: 17px; line-height: 1.5; color: #5f5347; }
+.note-link p { margin-top: 8px; font-size: 18px; line-height: 1.4; color: #5f5347; }
 .note-link > span { font-size: 25px; color: var(--rust); }
 .note-link:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
