@@ -9,6 +9,7 @@ body,
 .site-header,
 .cover-divider,
 .footer-tagline,
+.dish-card--past .dish-card-link,
 body .dish-gallery .gallery-placeholder {
   background-image: var(--cardstock-grain);
   background-size: 240px 240px;
@@ -42,7 +43,8 @@ body .dish-gallery .gallery-placeholder {
   --print-cast: 8px 16px 27px -8px #291a1352;
 }
 
-.dish-image-link,
+.dish-card:not(.dish-card--past) .dish-image-link,
+.dish-card--past,
 .dish-food-hero,
 .dish-gallery .gallery-viewport,
 .next-preview .next-section {
