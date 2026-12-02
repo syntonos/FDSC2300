@@ -14,7 +14,9 @@ import { DishCard } from '../components/dishes/DishCard';
 export function HomePage() {
   const home = content.pages.home;
   const { open, openMenu } = useMenu();
-  const featured = sortedDishes(content.dishes, 'past').slice(0, 3);
+  const featured = sortedDishes(content.dishes, 'past')
+    .filter(dish => dish.date >= content.settings.archiveStartDate)
+    .slice(0, 3);
   const next = sortedDishes(content.dishes, 'upcoming')[0];
   const words = home.dividerWords || ['Observe', 'Experiment', 'Taste', 'Repeat'];
   usePageMeta(home.description);
