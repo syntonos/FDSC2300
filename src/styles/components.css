@@ -73,7 +73,6 @@ main:focus { outline: none; }
 }
 .resource-content, .notes-index { max-width: var(--reading-column-width, 37rem); font-size: 16px; }
 
-.resource-page .page-description { max-width: 32ch; }
 .resource-page .page-heading h1, .notes-page .page-heading h1 { font-size: clamp(48px, 9vw, 100px); overflow-wrap: anywhere; }
 .dish-ingredients { list-style: none; margin: 0; padding: 0; }
 .dish-ingredients li + li { margin-top: 4px; }
