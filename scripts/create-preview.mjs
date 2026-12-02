@@ -26,9 +26,9 @@ for (const match of [...html.matchAll(/<script\b([^>]*?)src="([^"]+)"([^>]*)><\/
   const js=await readFile(distFile(match[2]),'utf8');
   html=html.replace(match[0],()=>`<script type="module">${js.replace(/<\/script/gi,'<\\/script')}</script>`);
 }
-html=html.replace(`href="${basePath}favicon.svg"`,`href="${assets['/favicon.svg']}"`);
 html = html.replace(/<link id="course-favicon" rel="icon" href="([^"]*)" \/>/, (tag, href) => {
-  const embedded = href.startsWith(basePath) && assets['/' + href.slice(basePath.length)];
+  const localIcon = href.startsWith(basePath) && assets['/' + href.slice(basePath.length)];
+  const embedded = localIcon || assets['/images/brand/cornell-favicon.png'];
   return embedded ? tag.replace(href, embedded) : '';
 });
 const output=process.argv[2]||'preview.html';

@@ -9,3 +9,7 @@
 - Cornell University names and marks remain the property of Cornell University. This asset is used to identify the requested Cornell class website; no new logo or endorsement has been created.
 
 The public Cornell brand website was not reachable through this environment's network proxy. The supplied asset is the existing institutional signature distributed in the Cornell development theme.
+
+`images/brand/cornell-favicon.png` is the red-ring shield favicon from the Cornell development theme, matching the shield reference supplied for the site. The source file is already a PNG, so the local copy keeps its bytes and uses the matching extension.
+
+- [Cornell theme favicon](https://github.com/CornellCustomDev/cwd_base/blob/380b1b6432f70b5c0abd0163a267f04d05e3e889/favicon.ico)

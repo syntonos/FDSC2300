@@ -4,7 +4,7 @@ course: FDSC 2300
 subtitle: Culinary science
 tabTitle: FDSC 2300
 archiveStartDate: '2026-01-01'
-favicon: https://www.google.com/s2/favicons?domain=cals.cornell.edu&sz=64
+favicon: /images/brand/cornell-favicon.png
 calsLogo: https://cals.cornell.edu/sites/default/files/2019-08/horizontal-wordmark_color-web.png
 calsLogoAlt: Cornell CALS
 # Visible fraction of the logo from the left edge on mobile. Use 1 for a wordmark-only image.

@@ -34,3 +34,27 @@ body .dish-gallery .gallery-placeholder {
 .hero-cover .hero-content:not(.hero-content-inverse) { z-index: 2; }
 .hero-cover .hero-topline,
 .hero-cover .hero-bottom { z-index: 4; }
+
+/* A tight contact shadow and broad cast shadow make the photos read as prints. */
+:root {
+  --print-edge: 0 0 0 1px #38241629;
+  --print-contact: 2px 4px 7px #291a133d;
+  --print-cast: 8px 16px 27px -8px #291a1352;
+}
+
+.dish-image-link,
+.dish-food-hero,
+.dish-gallery .gallery-viewport,
+.next-preview .next-section {
+  box-shadow: var(--print-edge), var(--print-contact), var(--print-cast);
+}
+
+.about-art .green-block {
+  box-shadow: var(--print-edge), 3px 6px 10px #291a1345, 10px 20px 32px -8px #291a135c;
+}
+.about-art .about-photo {
+  box-shadow: var(--print-edge), 4px 7px 12px #291a134c, 12px 27px 42px -9px #291a1370;
+}
+
+.cover-divider { border-block: 3px double var(--line); }
+.prose a { text-decoration-thickness: 1px; text-underline-offset: .18em; }
