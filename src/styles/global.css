@@ -382,7 +382,7 @@ a.breadcrumb { font-family: var(--serif); font-size: 26px; font-weight: 500; let
   .next-preview { margin-bottom: 32px; }
 }
 
-.hero-cover, .site-header, .site-menu {
+.hero-cover, .cover-divider, .site-header, .site-menu {
   -webkit-user-select: none;
   user-select: none;
 }
